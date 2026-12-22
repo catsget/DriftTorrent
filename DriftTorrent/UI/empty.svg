@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 208">
+  <defs>
+    <radialGradient id="h">
+      <stop stop-color="#724fee" stop-opacity=".27"/><stop offset="1" stop-color="#7254ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="base" x1=".1" y1=".2" x2=".95" y2=".7">
+      <stop stop-color="#5c53a2"/><stop offset=".52" stop-color="#42367e"/><stop offset="1" stop-color="#272551"/>
+    </linearGradient>
+    <linearGradient id="tile" x1=".4" y1="0" x2=".5" y2="1">
+      <stop stop-color="#39326c"/><stop offset=".48" stop-color="#544599"/><stop offset="1" stop-color="#302956"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1" y1=".2" y2=".6">
+      <stop stop-color="#9b89ff"/><stop offset=".52" stop-color="#8066ff"/><stop offset="1" stop-color="#4943a9"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".3" y1="0" x2=".58" y2="1">
+      <stop stop-color="#e6e1ff"/><stop offset=".4" stop-color="#b9adff"/><stop offset="1" stop-color="#8b72ff"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" x2=".75" y1="0" y2="1">
+      <stop stop-color="#a395ff"/><stop offset="1" stop-color="#5741ce"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".3" y2="1">
+      <stop stop-color="#eeeaff"/><stop offset="1" stop-color="#a492ff"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#b1a0ff"/><stop offset=".39" stop-color="#896bff" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#7f54fe" stop-opacity="0"/>
+    </radialGradient>
+    <path id="diamond" d="M103 122Q97 119 103 116L172 82Q180 78 188 82L257 116Q263 119 257 122L188 156Q180 160 172 156Z"/>
+    <g id="cube">
+      <path fill="#6456bf" d="M0 0 10 5V16L0 11Z"/>
+      <path fill="#423987" d="m10 5 10-5v11l-10 5Z"/>
+      <path fill="#a391f6" d="m0 0 10-5 10 5-10 5Z"/>
+    </g>
+    <path id="star" fill="#ad9bff" d="M0-6 1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z"/>
+  </defs>
+  <ellipse cx="180" cy="110" rx="177" ry="101" fill="url(#h)"/>
+  <g fill="none" stroke="#9286ee">
+    <ellipse cx="180" cy="126" rx="146" ry="56" opacity=".26" stroke-dasharray="2 6" transform="rotate(-13 180 126)"/>
+    <ellipse cx="180" cy="123" rx="124" ry="47" opacity=".15" transform="rotate(13 180 123)"/>
+    <path d="M90 118V79m179 42V65M128 88V40m108 61V29" opacity=".35" stroke-dasharray="2 5"/>
+  </g>
+  <use href="#cube" transform="translate(72 84) scale(.85)"/>
+  <use href="#cube" transform="translate(270 56) scale(.66)"/>
+  <use href="#cube" transform="translate(277 151) scale(.47)"/>
+  <use href="#star" x="113" y="55"/><use href="#star" x="59" y="143"/>
+  <use href="#star" x="237" y="37"/><use href="#star" x="299" y="111"/>
+  <g fill="#8c7be8"><circle cx="54" cy="111" r="2.2"/><circle cx="249" cy="77" r="1.7"/>
+    <circle cx="126" cy="179" r="1.9"/><circle cx="313" cy="67" r="2.3"/><circle cx="159" cy="24" r="1.4"/>
+  </g>
+  <use href="#diamond" y="33" stroke="#8973f3" stroke-opacity=".48" fill="#7566ec" fill-opacity=".08"/>
+  <path d="M100 134v10q0 2 3 4l69 34q8 4 16 0l69-34q3-2 3-4v-10Z" fill="url(#base)"/>
+  <use href="#diamond" y="15" fill="url(#tile)" stroke="#7762d3" stroke-width="1.4"/>
+  <path d="M100 119v10q0 2 3 4l69 34q8 4 16 0l69-34q3-2 3-4v-10Z" fill="url(#edge)"/>
+  <use href="#diamond" fill="url(#tile)" stroke="#a798ff" stroke-width="1.5"/>
+  <use href="#diamond" transform="translate(180 119) scale(.82) translate(-180 -119)" fill="#322b61" stroke="#6555ad"/>
+  <ellipse cx="180" cy="121" rx="52" ry="25" fill="url(#pool)"/>
+  <path fill="url(#side)" d="M165 38 176 32Q179 30 182 32L196 39Q199 40 199 44V78L208 74Q210 73 213 75L223 83Q227 86 224 90L187 128Q183 133 178 131L168 126Z"/>
+  <path d="M164 41Q164 36 169 38L185 46Q188 47 188 51V88L202 81Q205 79 208 82L214 88Q217 91 214 94L181 128Q178 131 175 128L140 93Q137 90 140 87L147 80Q149 78 152 79L164 85Z" fill="url(#face)" stroke="url(#shine)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="m165 38 10-5q4-2 7 0l14 7-10 6Z" fill="#f1ecff"/>
+</svg>

@@ -1,0 +1,8 @@
+<Project>
+  <!-- WebView2 ships references for both desktop frameworks. Drift uses WinForms. -->
+  <Target Name="ExcludeWpfWebView" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

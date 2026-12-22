@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>DriftTorrent</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" width="31" alt="">DriftTorrent</div>
+    <label class="search"><i data-icon="search"></i><input id="search" type="text" placeholder="Поиск торрентов" aria-label="Поиск торрентов" autocomplete="off"><kbd>Ctrl F</kbd><button class="icon" data-cmd="clear" title="Очистить поиск"><i data-icon="x"></i></button></label>
+    <div class="caption">
+      <button data-cmd="min" title="Свернуть"><i data-icon="minus"></i></button>
+      <button data-cmd="max" title="Развернуть"><i data-icon="square"></i></button>
+      <button data-cmd="close" title="Скрыть в трей"><i data-icon="x"></i></button>
+    </div>
+  </header>
+  <aside>
+    <div class="scroll">
+      <h3>Библиотека</h3>
+      <nav id="filters"></nav>
+      <h3>Категории<button data-cmd="newCategory" class="icon" title="Добавить категорию"><i data-icon="plus"></i></button></h3>
+      <nav id="categories"></nav>
+    </div>
+    <div id="disk"></div>
+    <button class="settings" data-cmd="settings"><i data-icon="settings"></i>Настройки</button>
+  </aside>
+  <main>
+    <div class="heading">
+      <h1></h1>
+      <div class="actions">
+        <button class="icon" data-cmd="sort" title="Сортировка"><i data-icon="arrow-down-wide-narrow"></i></button>
+        <button class="icon" data-cmd="layout" title="Изменить вид списка"><i data-icon="rows-3"></i></button>
+        <button class="icon" data-cmd="more" title="Действия со всеми торрентами"><i data-icon="more-horizontal"></i></button>
+        <span class="divider"></span>
+        <button class="primary" data-cmd="addMenu"><i data-icon="plus"></i>Добавить<i data-icon="chevron-down"></i></button>
+      </div>
+    </div>
+    <section id="queue" tabindex="-1"></section>
+    <footer>
+      <div class="stat download"><span class="stat-icon"><i data-icon="arrow-down"></i></span>
+        <div><span>Загрузка</span><strong id="down">0 <small>Б/с</small></strong></div><svg id="downGraph" viewBox="0 0 120 34" preserveAspectRatio="none"></svg></div>
+      <div class="stat upload"><span class="stat-icon"><i data-icon="arrow-up"></i></span>
+        <div><span>Отдача</span><strong id="up">0 <small>Б/с</small></strong></div><svg id="upGraph" viewBox="0 0 120 34" preserveAspectRatio="none"></svg></div>
+      <div class="stat peers"><span class="stat-icon"><i data-icon="network"></i></span>
+        <div><span>Подключения</span><strong id="peers">0 <small>пиров</small></strong></div></div>
+    </footer>
+  </main>
+  <div id="menu" hidden></div>
+  <dialog></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="drop" hidden><i data-icon="file-plus-2"></i>Отпустите .torrent-файл здесь</div>
+</body>
+</html>

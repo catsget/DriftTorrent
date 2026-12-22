@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DriftTorrent.Tests/DriftTorrent.Tests.csproj" />
+  <Project Path="DriftTorrent/DriftTorrent.csproj" />
+</Solution>
