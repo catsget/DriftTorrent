@@ -8,7 +8,8 @@ namespace DriftTorrent;
 
 internal sealed class MainWindow : Form
 {
-    const string Origin = "https://drift.local/";
+    // .localhost avoids network resolution when WebView2 navigates to our embedded UI.
+    const string Origin = "https://drift.localhost/";
     readonly string root;
     readonly Queue<string> incoming = new();
     readonly ContextMenuStrip trayMenu = new();
@@ -129,8 +130,10 @@ internal sealed class MainWindow : Form
     {
         await gate.WaitAsync();
         try {
-            var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(root, "WebView"));
+            var webFolder = WebViewStorage.Select(root);
+            var env = await CoreWebView2Environment.CreateAsync(null, webFolder);
             await web.EnsureCoreWebView2Async(env);
+            WebViewStorage.Remember(webFolder, Browser.BrowserProcessId);
             var options = Browser.Settings;
             options.AreDevToolsEnabled = false;
             options.AreDefaultContextMenusEnabled = false;
@@ -163,11 +166,25 @@ internal sealed class MainWindow : Form
                 BeginInvoke(() => Receive(json));
             };
             Browser.Navigate(Origin);
-            await library.RestoreAsync();
         } catch (Exception ex) {
             MessageBox.Show(this, "Проверьте установку Microsoft Edge WebView2.\n" + ex.Message, "Ошибка запуска");
             Quit();
         } finally { gate.Release(); }
+    }
+
+    // Start with the saved catalog. Between entries let user commands run, including
+    // pausing or removing a torrent that hasn't been attached to MonoTorrent yet.
+    async Task RestoreQueueAsync()
+    {
+        foreach (var item in library.Items.ToArray()) {
+            await gate.WaitAsync();
+            try {
+                if (closing) return;
+                await library.RestoreEntryAsync(item);
+            } finally { gate.Release(); }
+            await Task.Yield();
+        }
+        if (!closing && Visible) RefreshUi();
     }
 
     void Send(object message)
@@ -237,6 +254,7 @@ internal sealed class MainWindow : Form
         }
         switch (command) {
             case "ready":
+                if (!ready && library.Items.Count > 0) _ = RestoreQueueAsync();
                 ready = true;
                 timer.Start();
                 break;
@@ -292,7 +310,9 @@ internal sealed class MainWindow : Form
                 Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { dir } });
                 break;
             case "files":
-                return Selected().Manager?.Files.Select(f => new {
+                var selected = Selected();
+                await library.RestoreEntryAsync(selected);
+                return selected.Manager?.Files.Select(f => new {
                     name = f.Path, size = f.Length, progress = f.BitField.PercentComplete,
                     skipped = f.Priority == MonoTorrent.Priority.DoNotDownload
                 }).ToArray();

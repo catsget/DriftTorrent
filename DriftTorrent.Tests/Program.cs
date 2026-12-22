@@ -111,6 +111,16 @@ try {
         var selected = lib.Items.Single();
         Assert(selected.Manager?.Files[1].Priority == Priority.DoNotDownload && selected.SelectedSize == bytes.Length,
             "Restore file selection");
+        var manager = selected.Manager;
+        await lib.RestoreEntryAsync(selected);
+        Assert(selected.Manager == manager && selected.Problem == null, "Do not attach a restored entry twice");
+    }
+    await using (var lib = new Library(root, true)) {
+        var removed = lib.Items.Single();
+        await lib.RemoveAsync(removed);
+        await lib.RestoreEntryAsync(removed);
+        Assert(removed.Manager == null && removed.Problem == null && lib.Engine.Torrents.Count == 0,
+            "Skip entries removed during startup");
     }
     await sender.StopAllAsync();
 } finally {

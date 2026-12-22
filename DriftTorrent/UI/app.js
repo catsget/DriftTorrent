@@ -377,7 +377,7 @@ function settings() {
     ${checkbox('compact',s.compact,'Компактный список')}
     ${checkbox('explorer',state.explorerEnabled,'Показывать «Открыть в DriftTorrent» для .torrent в Проводнике')}
     <p class="hint" style="margin-top:18px">Крестик скрывает окно. Чтобы выйти, нажмите правой кнопкой на значок DriftTorrent в трее и выберите «Выйти из DriftTorrent».</p>
-    <p class="hint">DriftTorrent 0.2.0 · MonoTorrent 3.0.2</p>`,
+    <p class="hint">DriftTorrent 0.2.1 · MonoTorrent 3.0.2</p>`,
     'Сохранить',async ()=>{
       await rpc('settings',{explorerEnabled:$('#explorer').checked, settings:{folder, download:+$('#download').value, upload:+$('#upload').value,
         light:$('#light').checked, compact:$('#compact').checked, seed:$('#seed').checked}});

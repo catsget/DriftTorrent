@@ -16,7 +16,7 @@
 
 Обе сборки включают .NET. Если в Windows нет [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), установщик загрузит его через интернет. Для ZIP-версии в таком случае установите WebView2 отдельно.
 
-Версия 0.2.0 не подписана цифровой подписью. Для проверки файлов доступны [контрольные суммы SHA-256](https://github.com/catsget/DriftTorrent/releases/latest/download/SHA256SUMS.txt).
+Файлы приложения и установщика пока не подписаны цифровой подписью. Для проверки последнего выпуска доступны [контрольные суммы SHA-256](https://github.com/catsget/DriftTorrent/releases/latest/download/SHA256SUMS.txt).
 
 ## Загрузка файлов
 

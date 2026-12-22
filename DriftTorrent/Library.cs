@@ -164,10 +164,14 @@ internal sealed class Library : IAsyncDisposable
 
     public async Task RestoreAsync()
     {
-        foreach (var e in Items) {
-            try { await AttachAsync(e); }
-            catch (Exception ex) { e.Problem = ex.Message; }
-        }
+        foreach (var e in Items) await RestoreEntryAsync(e);
+    }
+
+    internal async Task RestoreEntryAsync(Entry entry)
+    {
+        if (entry.Manager != null || entry.Problem != null || !catalog.Items.Contains(entry)) return;
+        try { await AttachAsync(entry); }
+        catch (Exception ex) { entry.Problem = ex.Message; }
     }
 
     private async Task AttachAsync(Entry e, Torrent? parsed = null)

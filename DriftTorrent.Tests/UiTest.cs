@@ -20,6 +20,12 @@ static class UiTest
                 while (window.Browser == null || (await window.Browser.ExecuteScriptAsync(
                     "!!document.querySelector('.empty')")) != "true")
                     await Task.Delay(100,timeout.Token);
+                if (window.Browser.Source != "https://drift.localhost/")
+                    throw new Exception("Unexpected local UI origin");
+                var primary = Path.Combine(temp, "WebView");
+                if (WebViewStorage.Select(temp) == primary)
+                    throw new Exception("A rapid restart would block on the previous browser");
+                Console.WriteLine("OK  Skip cache while its WebView2 browser is still active");
                 async Task Click(string selector) {
                     var result = await window.Browser.ExecuteScriptAsync(
                         "(function(){document.querySelector('" + selector + "').click();return true;})()");

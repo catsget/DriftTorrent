@@ -4,7 +4,7 @@ try {
     dotnet publish DriftTorrent/DriftTorrent.csproj -c Release -r win-x64 --self-contained true -o dist `
         -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
         -p:NuGetLockFilePath=obj/publish.packages.lock.json `
-        -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false
+        -p:PublishReadyToRun=true -p:EnableCompressionInSingleFile=false -p:DebugType=None -p:DebugSymbols=false
     if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
     $appVersion = ([xml](Get-Content DriftTorrent/DriftTorrent.csproj -Raw)).Project.PropertyGroup.Version
     $licenses = @("DriftTorrent $appVersion", 'Third-party notices', '')
@@ -29,5 +29,5 @@ try {
     $licenses += Get-Content "$runtimeDir\LICENSE.TXT" -Raw
     $licenses += Get-Content "$runtimeDir\THIRD-PARTY-NOTICES.TXT" -Raw
     $licenses | Set-Content dist/THIRD-PARTY-NOTICES.txt -Encoding UTF8
-    Compress-Archive -LiteralPath dist/DriftTorrent.exe,dist/THIRD-PARTY-NOTICES.txt,README.md,docs -DestinationPath dist/DriftTorrent-win-x64.zip -CompressionLevel NoCompression -Force
+    Compress-Archive -LiteralPath dist/DriftTorrent.exe,dist/THIRD-PARTY-NOTICES.txt,README.md,docs -DestinationPath dist/DriftTorrent-win-x64.zip -CompressionLevel Optimal -Force
 } finally { Pop-Location }
