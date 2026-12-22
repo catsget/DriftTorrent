@@ -20,6 +20,8 @@ internal static class Program
                 LaunchChannel.Forward(source);
                 return;
             }
+            // Keep the installer from replacing files while the client runs in the tray.
+            using var installationGuard = new Mutex(false, @"Local\DriftTorrent.Desktop");
             using var window = new MainWindow(root, source);
             using var shutdown = new CancellationTokenSource();
             window.Shown += async (_,_) => {

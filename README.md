@@ -2,19 +2,21 @@
 
 Торрент-клиент для Windows x64 с русским интерфейсом. Поддерживает `.torrent` и magnet-ссылки, выборочную загрузку, категории и фоновую работу в трее. Перед стартом показывает, сколько места останется на выбранном диске.
 
+**[Скачать установщик для Windows x64](https://github.com/catsget/DriftTorrent/releases/latest/download/DriftTorrent-Setup-x64.exe)** · [ZIP без установки](https://github.com/catsget/DriftTorrent/releases/latest/download/DriftTorrent-win-x64.zip) · [Все релизы](https://github.com/catsget/DriftTorrent/releases)
+
 ![Очередь DriftTorrent с демонстрационными данными](docs/preview.png)
 
-## Быстрый старт
+## Установка
 
-Для запуска из исходников нужны Windows x64, [.NET SDK 10 или 11](https://dotnet.microsoft.com/download) и [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). В PowerShell выполните
+1. Скачайте и запустите `DriftTorrent-Setup-x64.exe`. Если DriftTorrent уже работает, сначала выберите **Выйти из DriftTorrent** в меню значка в трее.
+2. Выберите папку. При желании добавьте ярлык на рабочий стол и команду для открытия файлов `.torrent` в Проводнике. Приложение по умолчанию не изменится.
+3. Запустите DriftTorrent из меню «Пуск». Чтобы удалить программу, используйте раздел «Приложения» в параметрах Windows. Загрузки и профиль сохранятся.
 
-```powershell
-git clone https://github.com/catsget/DriftTorrent.git
-cd DriftTorrent
-dotnet run --project DriftTorrent
-```
+Для запуска без установки распакуйте `DriftTorrent-win-x64.zip` и откройте `DriftTorrent.exe`.
 
-Чтобы получить автономную сборку с включённой средой .NET, выполните `.\publish.ps1` в корне проекта. В папке `dist` появятся `DriftTorrent.exe` и архив `DriftTorrent-win-x64.zip`. Для работы интерфейса нужен WebView2. Сборка 0.2.0 не подписана цифровой подписью.
+Обе сборки включают .NET. Если в Windows нет [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), установщик загрузит его через интернет. Для ZIP-версии в таком случае установите WebView2 отдельно.
+
+Версия 0.2.0 не подписана цифровой подписью. Для проверки файлов доступны [контрольные суммы SHA-256](https://github.com/catsget/DriftTorrent/releases/latest/download/SHA256SUMS.txt).
 
 ## Загрузка файлов
 
@@ -50,14 +52,26 @@ dotnet run --project DriftTorrent
 
 ## Разработка
 
-Приложение использует WinForms и WebView2 для интерфейса, а [MonoTorrent](https://github.com/alanmcgovern/monotorrent) для передачи файлов. Все ресурсы интерфейса включены в проект.
+Приложение использует WinForms и WebView2 для интерфейса, а [MonoTorrent](https://github.com/alanmcgovern/monotorrent) для передачи файлов. Для сборки нужны Windows x64 и [.NET SDK 10 или 11](https://dotnet.microsoft.com/download).
 
 ```powershell
+git clone https://github.com/catsget/DriftTorrent.git
+cd DriftTorrent
 dotnet build DriftTorrent.slnx
+dotnet run --project DriftTorrent
+```
+
+### Тесты
+
+```powershell
 dotnet run --project DriftTorrent.Tests
 dotnet run --project DriftTorrent.Tests -- --ui
 ```
 
 Первый тест создаёт временные данные и передаёт их между двумя локальными клиентами через loopback. Проверяются обычные торренты, magnet, выбор файлов, пауза, восстановление состояния, настройки и удаление из списка. Второй тест открывает отдельное тестовое окно и сохраняет снимки в `artifacts`. Публичные трекеры и DHT в этих тестах не используются.
+
+### Сборка для распространения
+
+Выполните `.\publish.ps1` в PowerShell из корня проекта для сборки приложения и ZIP. Для создания полного комплекта, включая установщик и `SHA256SUMS.txt`, выполните `.\release.ps1`. Скрипт загружает компилятор Inno Setup и загрузчик WebView2 в `artifacts/installer`. Готовые файлы появятся в `dist`.
 
 Для повторной генерации значков нужны Node.js, `npm ci --prefix tools` и `node tools/assets.mjs`. Условия использования [значков Lucide](DriftTorrent/UI/Lucide.txt) включены в репозиторий. При сборке `publish.ps1` собирает уведомления о лицензиях зависимостей в `dist/THIRD-PARTY-NOTICES.txt`.

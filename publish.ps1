@@ -6,7 +6,8 @@ try {
         -p:NuGetLockFilePath=obj/publish.packages.lock.json `
         -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false
     if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
-    $licenses = @('DriftTorrent 0.2.0', 'Third-party notices', '')
+    $appVersion = ([xml](Get-Content DriftTorrent/DriftTorrent.csproj -Raw)).Project.PropertyGroup.Version
+    $licenses = @("DriftTorrent $appVersion", 'Third-party notices', '')
     $packages = (Get-Content DriftTorrent/obj/publish.packages.lock.json -Raw | ConvertFrom-Json).dependencies.'net10.0-windows7.0'
     $nuget = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { Join-Path $HOME '.nuget\packages' }
     foreach ($pkg in $packages.PSObject.Properties) {
@@ -28,5 +29,5 @@ try {
     $licenses += Get-Content "$runtimeDir\LICENSE.TXT" -Raw
     $licenses += Get-Content "$runtimeDir\THIRD-PARTY-NOTICES.TXT" -Raw
     $licenses | Set-Content dist/THIRD-PARTY-NOTICES.txt -Encoding UTF8
-    Compress-Archive -LiteralPath dist/DriftTorrent.exe,dist/THIRD-PARTY-NOTICES.txt,README.md -DestinationPath dist/DriftTorrent-win-x64.zip -CompressionLevel NoCompression -Force
+    Compress-Archive -LiteralPath dist/DriftTorrent.exe,dist/THIRD-PARTY-NOTICES.txt,README.md,docs -DestinationPath dist/DriftTorrent-win-x64.zip -CompressionLevel NoCompression -Force
 } finally { Pop-Location }
